@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Неправилни глаголи — Английски</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a18;min-height:100vh}
+.app{max-width:900px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1.2rem}
+.title{font-size:20px;font-weight:600;color:#1a1a18;letter-spacing:-.02em}
+.title span{color:#0f6e56;font-weight:400}
+.mode-tabs{display:flex;gap:0;border:1px solid #d3d1c7;border-radius:10px;overflow:hidden;background:#fff}
+.mode-tab{background:none;border:none;padding:7px 16px;font-size:13px;cursor:pointer;color:#888780;font-family:inherit;transition:background .15s,color .15s}
+.mode-tab.active{background:#f1efe8;color:#1a1a18;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:1rem}
+.hide-label{font-size:12px;color:#5f5e5a;font-weight:500}
+.hbtn{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid #d3d1c7;background:#fff;cursor:pointer;color:#5f5e5a;font-family:inherit;transition:background .15s,color .15s,border-color .15s}
+.hbtn.on{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.search-wrap{position:relative;margin-left:auto}
+.search-wrap input{font-size:13px;padding:6px 10px 6px 30px;border-radius:10px;border:1px solid #d3d1c7;background:#fff;color:#1a1a18;width:160px;outline:none;font-family:inherit}
+.search-wrap input:focus{border-color:#0f6e56}
+.si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#888780;font-size:14px;pointer-events:none}
+.stats{font-size:12px;color:#888780;margin-bottom:.8rem}
+.gbadges{display:flex;gap:6px;flex-wrap:wrap}
+.gbadge{font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid #d3d1c7;background:#fff;cursor:pointer;color:#5f5e5a;font-family:inherit;transition:background .15s,border-color .15s}
+.gbadge.on{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.no-res{text-align:center;padding:3rem;color:#888780;font-size:14px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e8e6e0;border-radius:14px;padding:.9rem 1rem;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#b4b2a9;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.vbase{font-size:20px;font-weight:600;color:#1a1a18;line-height:1.2}
+.vipa{font-size:11px;color:#888780;font-family:'Courier New',monospace;margin-top:2px}
+.vtrans{font-size:12px;color:#5f5e5a;margin-top:3px;font-style:italic}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.fbox{background:#f5f4f0;border-radius:8px;padding:7px 10px}
+.flbl{font-size:10px;color:#888780;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;font-weight:600}
+.fval{font-size:13px;font-weight:600;color:#1a1a18;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.fval.blurred{filter:blur(5px);cursor:pointer;transition:filter .2s;user-select:none}
+.fval.blurred:hover{filter:blur(2px)}
+.fval.clear{filter:none}
+.rhint{font-size:10px;color:#888780;margin-top:3px;cursor:pointer}
+.ex-block{border-top:1px solid #eeece6;padding-top:8px}
+.ex-en{font-size:12px;color:#5f5e5a;line-height:1.5;font-style:italic}
+.ex-en em{font-style:normal;color:#1a1a18;font-weight:600}
+.ex-bg{font-size:11px;color:#888780;line-height:1.5;margin-top:3px}
+.abtn{background:none;border:none;cursor:pointer;padding:3px;color:#888780;line-height:1;border-radius:5px;flex-shrink:0;transition:color .15s,background .15s}
+.abtn:hover{color:#1a1a18;background:#f1efe8}
+.abtn svg{width:13px;height:13px;display:block}
+
+/* SINGLE */
+.single-wrap{max-width:440px;margin:0 auto}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem}
+.prog-bg{flex:1;height:5px;background:#e8e6e0;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:#1D9E75;border-radius:3px;transition:width .3s}
+.prog-txt{font-size:12px;color:#888780;white-space:nowrap;font-weight:500}
+.scard{background:#fff;border:1px solid #e8e6e0;border-radius:16px;padding:1.5rem 1.5rem 1.2rem;margin-bottom:1rem;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.sc-center{text-align:center;margin-bottom:1.1rem}
+.sc-vbase{font-size:42px;font-weight:700;color:#1a1a18;line-height:1.1;letter-spacing:-.02em}
+.sc-ipa{font-size:14px;color:#888780;font-family:'Courier New',monospace;margin-top:5px}
+.sc-trans{font-size:15px;color:#5f5e5a;margin-top:5px;font-style:italic}
+.sc-audio{text-align:center;margin-bottom:1.1rem}
+.sc-abtn{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border:1px solid #d3d1c7;border-radius:10px;background:none;cursor:pointer;font-size:12px;color:#5f5e5a;font-family:inherit;transition:background .15s}
+.sc-abtn:hover{background:#f5f4f0}
+.sc-forms{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.sc-frow{background:#f5f4f0;border-radius:10px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sc-flbl{font-size:11px;color:#888780;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;font-weight:600}
+.sc-fval{font-size:20px;font-weight:600;color:#1a1a18}
+.sc-fval.blurred{filter:blur(6px);cursor:pointer;transition:filter .2s;user-select:none}
+.sc-fval.blurred:hover{filter:blur(3px)}
+.sc-fval.clear{filter:none}
+.rhint2{font-size:10px;color:#888780;margin-top:3px}
+.sc-ex-block{border-top:1px solid #eeece6;padding-top:10px}
+.sc-ex-en{font-size:13px;color:#5f5e5a;line-height:1.6;font-style:italic;text-align:center}
+.sc-ex-en em{font-style:normal;color:#1a1a18;font-weight:600}
+.sc-ex-bg{font-size:12px;color:#888780;text-align:center;margin-top:5px}
+.sc-nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.nbtn{background:#fff;border:1px solid #d3d1c7;border-radius:10px;padding:8px 20px;font-size:13px;cursor:pointer;color:#1a1a18;font-family:inherit;transition:background .15s;font-weight:500}
+.nbtn:hover{background:#f5f4f0}
+.nbtn.primary{background:#1D9E75;color:#fff;border-color:#1D9E75;font-weight:600}
+.nbtn.primary:hover{background:#0f6e56}
+.nbtn:disabled{opacity:.3;cursor:default}
+.reveal-btn{font-size:12px;padding:7px 14px;border-radius:20px;border:1px dashed #d3d1c7;background:none;cursor:pointer;color:#5f5e5a;font-family:inherit;transition:background .15s}
+.reveal-btn:hover{background:#f5f4f0}
+
+/* QUAD */
+.quad-wrap{max-width:700px;margin:0 auto}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:1rem}
+.qcard .vbase{font-size:17px}
+.qcard .fval{font-size:12px}
+.qnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+@media(max-width:520px){
+  .qgrid{grid-template-columns:1fr}
+  .mode-tab{padding:6px 10px;font-size:12px}
+  .sc-vbase{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="title">Неправилни глаголи <span>— Английски</span></div>
+    <div class="mode-tabs">
+      <button class="mode-tab" id="tab-grid" onclick="setMode('grid')">Всички</button>
+      <button class="mode-tab active" id="tab-single" onclick="setMode('single')">Един по един</button>
+      <button class="mode-tab" id="tab-quad" onclick="setMode('quad')">По четири</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="gbadges" id="gbadges"></div>
+    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+      <span class="hide-label">Скрий:</span>
+      <button class="hbtn" id="hPS" onclick="toggleHide('ps')">Past simple</button>
+      <button class="hbtn" id="hPP" onclick="toggleHide('pp')">Past participle</button>
+    </div>
+    <div class="search-wrap" id="searchWrap" style="display:none">
+      <span class="si">⌕</span>
+      <input type="text" id="searchIn" placeholder="Търси глагол..." oninput="render()">
+    </div>
+  </div>
+
+  <div class="stats" id="statsBar"></div>
+  <div id="mainArea"></div>
+</div>
+
+<script>
+const VV=[
+  {base:'be',ps:'was/were',pp:'been',ipa:'/biː/',bg:'съм / бъда',g:'A',
+   ex:'She <em>was</em> tired after the long journey.',exBG:'Тя беше уморена след дългото пътуване.',
+   exPP:'He has <em>been</em> to Paris twice.',exPPBG:'Той е бил в Париж два пъти.'},
+  {base:'become',ps:'became',pp:'become',ipa:'/bɪˈkʌm/',bg:'ставам / превръщам се',g:'A',
+   ex:'He <em>became</em> a doctor.',exBG:'Той стана лекар.',
+   exPP:'It has <em>become</em> very popular.',exPPBG:'Стана много популярно.'},
+  {base:'begin',ps:'began',pp:'begun',ipa:'/bɪˈɡɪn/',bg:'започвам',g:'B',
+   ex:'The film <em>began</em> at eight.',exBG:'Филмът започна в осем часа.',
+   exPP:'She has <em>begun</em> her training.',exPPBG:'Тя е започнала тренировките си.'},
+  {base:'break',ps:'broke',pp:'broken',ipa:'/breɪk/',bg:'чупя',g:'B',
+   ex:'He <em>broke</em> the window.',exBG:'Той счупи прозореца.',
+   exPP:'Someone has <em>broken</em> my pen.',exPPBG:'Някой е счупил писалката ми.'},
+  {base:'bring',ps:'brought',pp:'brought',ipa:'/brɪŋ/',bg:'донасям',g:'C',
+   ex:'She <em>brought</em> flowers.',exBG:'Тя донесе цветя.',
+   exPP:'He has <em>brought</em> the report.',exPPBG:'Той е донесъл доклада.'},
+  {base:'build',ps:'built',pp:'built',ipa:'/bɪld/',bg:'строя',g:'C',
+   ex:'They <em>built</em> a new house.',exBG:'Те построиха нова къща.',
+   exPP:'We have <em>built</em> a strong team.',exPPBG:'Изградили сме силен екип.'},
+  {base:'buy',ps:'bought',pp:'bought',ipa:'/baɪ/',bg:'купувам',g:'C',
+   ex:'She <em>bought</em> a new coat.',exBG:'Тя купи ново палто.',
+   exPP:'I have <em>bought</em> the tickets.',exPPBG:'Купил съм билетите.'},
+  {base:'catch',ps:'caught',pp:'caught',ipa:'/kætʃ/',bg:'хващам',g:'C',
+   ex:'He <em>caught</em> the ball.',exBG:'Той хвана топката.',
+   exPP:'Have you <em>caught</em> a cold?',exPPBG:'Настинал ли си?'},
+  {base:'choose',ps:'chose',pp:'chosen',ipa:'/tʃuːz/',bg:'избирам',g:'B',
+   ex:'She <em>chose</em> the red dress.',exBG:'Тя избра червената рокля.',
+   exPP:'He has <em>chosen</em> a career in music.',exPPBG:'Той е избрал кариера в музиката.'},
+  {base:'come',ps:'came',pp:'come',ipa:'/kʌm/',bg:'идвам',g:'A',
+   ex:'She <em>came</em> late to class.',exBG:'Тя дойде закъснела на час.',
+   exPP:'They have <em>come</em> a long way.',exPPBG:'Те са извървели дълъг път.'},
+  {base:'cost',ps:'cost',pp:'cost',ipa:'/kɒst/',bg:'струвам',g:'A',
+   ex:'The ticket <em>cost</em> twenty pounds.',exBG:'Билетът струваше двадесет лири.',
+   exPP:'It has <em>cost</em> us a lot of time.',exPPBG:'Струвало ни е много време.'},
+  {base:'do',ps:'did',pp:'done',ipa:'/duː/',bg:'правя / върша',g:'B',
+   ex:'She <em>did</em> her homework.',exBG:'Тя си написа домашното.',
+   exPP:'Have you <em>done</em> the washing-up?',exPPBG:'Измил ли си чиниите?'},
+  {base:'draw',ps:'drew',pp:'drawn',ipa:'/drɔː/',bg:'рисувам / чертая',g:'B',
+   ex:'He <em>drew</em> a map.',exBG:'Той нарисува карта.',
+   exPP:'She has <em>drawn</em> a beautiful picture.',exPPBG:'Тя е нарисувала красива картина.'},
+  {base:'drink',ps:'drank',pp:'drunk',ipa:'/drɪŋk/',bg:'пия',g:'B',
+   ex:'He <em>drank</em> a cup of tea.',exBG:'Той изпи чаша чай.',
+   exPP:'She has <em>drunk</em> all the water.',exPPBG:'Тя е изпила цялата вода.'},
+  {base:'drive',ps:'drove',pp:'driven',ipa:'/draɪv/',bg:'карам (кола)',g:'B',
+   ex:'She <em>drove</em> to work.',exBG:'Тя закара до работа.',
+   exPP:'He has <em>driven</em> for hours.',exPPBG:'Той е карал с часове.'},
+  {base:'eat',ps:'ate',pp:'eaten',ipa:'/iːt/',bg:'ям',g:'B',
+   ex:'We <em>ate</em> pizza last night.',exBG:'Снощи ядохме пица.',
+   exPP:'Have you <em>eaten</em> yet?',exPPBG:'Ял ли си вече?'},
+  {base:'fall',ps:'fell',pp:'fallen',ipa:'/fɔːl/',bg:'падам',g:'B',
+   ex:'She <em>fell</em> on the ice.',exBG:'Тя падна на леда.',
+   exPP:'The price has <em>fallen</em> sharply.',exPPBG:'Цената е паднала рязко.'},
+  {base:'feel',ps:'felt',pp:'felt',ipa:'/fiːl/',bg:'чувствам',g:'C',
+   ex:'He <em>felt</em> nervous before the exam.',exBG:'Той се чувстваше нервен преди изпита.',
+   exPP:'I have never <em>felt</em> so happy.',exPPBG:'Никога не съм се чувствал толкова щастлив.'},
+  {base:'find',ps:'found',pp:'found',ipa:'/faɪnd/',bg:'намирам',g:'C',
+   ex:'She <em>found</em> her keys.',exBG:'Тя намери ключовете си.',
+   exPP:'They have <em>found</em> a solution.',exPPBG:'Те са намерили решение.'},
+  {base:'fly',ps:'flew',pp:'flown',ipa:'/flaɪ/',bg:'летя',g:'B',
+   ex:'The bird <em>flew</em> away.',exBG:'Птицата отлетя.',
+   exPP:'He has <em>flown</em> to London.',exPPBG:'Той е летял до Лондон.'},
+  {base:'forget',ps:'forgot',pp:'forgotten',ipa:'/fəˈɡet/',bg:'забравям',g:'B',
+   ex:'She <em>forgot</em> her umbrella.',exBG:'Тя забрави чадъра си.',
+   exPP:'Have you <em>forgotten</em> the password?',exPPBG:'Забравил ли си паролата?'},
+  {base:'get',ps:'got',pp:'got',ipa:'/ɡet/',bg:'получавам / ставам',g:'C',
+   ex:'He <em>got</em> a letter yesterday.',exBG:'Той получи писмо вчера.',
+   exPP:'She has <em>got</em> much better.',exPPBG:'Тя е станала много по-добре.'},
+  {base:'give',ps:'gave',pp:'given',ipa:'/ɡɪv/',bg:'давам',g:'B',
+   ex:'She <em>gave</em> him a book.',exBG:'Тя му даде книга.',
+   exPP:'He has <em>given</em> his answer.',exPPBG:'Той е дал отговора си.'},
+  {base:'go',ps:'went',pp:'gone',ipa:'/ɡəʊ/',bg:'отивам',g:'B',
+   ex:'They <em>went</em> to the beach.',exBG:'Те отидоха на плажа.',
+   exPP:'She has <em>gone</em> to the shops.',exPPBG:'Тя е отишла на пазар.'},
+  {base:'grow',ps:'grew',pp:'grown',ipa:'/ɡrəʊ/',bg:'растя / отглеждам',g:'B',
+   ex:'The plant <em>grew</em> quickly.',exBG:'Растението израсна бързо.',
+   exPP:'He has <em>grown</em> a lot this year.',exPPBG:'Той е пораснал много тази година.'},
+  {base:'have',ps:'had',pp:'had',ipa:'/hæv/',bg:'имам',g:'C',
+   ex:'She <em>had</em> a good time.',exBG:'Тя се забавляваше добре.',
+   exPP:'He has <em>had</em> a great idea.',exPPBG:'Той е имал страхотна идея.'},
+  {base:'hear',ps:'heard',pp:'heard',ipa:'/hɪə/',bg:'чувам',g:'C',
+   ex:'I <em>heard</em> a strange noise.',exBG:'Чух странен шум.',
+   exPP:'Have you <em>heard</em> the news?',exPPBG:'Чул ли си новините?'},
+  {base:'hit',ps:'hit',pp:'hit',ipa:'/hɪt/',bg:'удрям',g:'A',
+   ex:'He <em>hit</em> the ball hard.',exBG:'Той удари топката силно.',
+   exPP:'The car has <em>hit</em> a lamppost.',exPPBG:'Колата е ударила стълб.'},
+  {base:'hold',ps:'held',pp:'held',ipa:'/həʊld/',bg:'държа',g:'C',
+   ex:'She <em>held</em> his hand.',exBG:'Тя държеше ръката му.',
+   exPP:'He has <em>held</em> this job for years.',exPPBG:'Той е заемал тази работа с години.'},
+  {base:'keep',ps:'kept',pp:'kept',ipa:'/kiːp/',bg:'пазя / запазвам',g:'C',
+   ex:'He <em>kept</em> his promise.',exBG:'Той спази обещанието си.',
+   exPP:'She has <em>kept</em> all the letters.',exPPBG:'Тя е пазила всички писма.'},
+  {base:'know',ps:'knew',pp:'known',ipa:'/nəʊ/',bg:'знам',g:'B',
+   ex:'She <em>knew</em> the answer.',exBG:'Тя знаеше отговора.',
+   exPP:'He has <em>known</em> her for years.',exPPBG:'Той я познава от години.'},
+  {base:'leave',ps:'left',pp:'left',ipa:'/liːv/',bg:'напускам / оставям',g:'C',
+   ex:'He <em>left</em> early.',exBG:'Той тръгна рано.',
+   exPP:'She has <em>left</em> the office.',exPPBG:'Тя е напуснала офиса.'},
+  {base:'lose',ps:'lost',pp:'lost',ipa:'/luːz/',bg:'губя / изгубвам',g:'C',
+   ex:'We <em>lost</em> the match.',exBG:'Изгубихме мача.',
+   exPP:'I have <em>lost</em> my wallet.',exPPBG:'Изгубил съм портфейла си.'},
+  {base:'make',ps:'made',pp:'made',ipa:'/meɪk/',bg:'правя / приготвям',g:'C',
+   ex:'She <em>made</em> a cake.',exBG:'Тя направи торта.',
+   exPP:'He has <em>made</em> a decision.',exPPBG:'Той е взел решение.'},
+  {base:'mean',ps:'meant',pp:'meant',ipa:'/miːn/',bg:'знача / имам предвид',g:'C',
+   ex:'What did you <em>mean</em> by that?',exBG:'Какво имаше предвид с това?',
+   exPP:'It has <em>meant</em> a lot to us.',exPPBG:'Означавало е много за нас.'},
+  {base:'meet',ps:'met',pp:'met',ipa:'/miːt/',bg:'срещам',g:'C',
+   ex:'I <em>met</em> her at the party.',exBG:'Срещнах я на партито.',
+   exPP:'We have <em>met</em> before.',exPPBG:'Ние сме се срещали преди.'},
+  {base:'pay',ps:'paid',pp:'paid',ipa:'/peɪ/',bg:'плащам',g:'C',
+   ex:'He <em>paid</em> the bill.',exBG:'Той плати сметката.',
+   exPP:'Has she <em>paid</em> yet?',exPPBG:'Платила ли е вече?'},
+  {base:'put',ps:'put',pp:'put',ipa:'/pʊt/',bg:'слагам / поставям',g:'A',
+   ex:'She <em>put</em> the book on the shelf.',exBG:'Тя постави книгата на рафта.',
+   exPP:'I have <em>put</em> it in the drawer.',exPPBG:'Сложил съм го в чекмеджето.'},
+  {base:'read',ps:'read',pp:'read',ipa:'/riːd/',bg:'чета',g:'A',
+   ex:'He <em>read</em> the report.',exBG:'Той прочете доклада.',
+   exPP:'She has <em>read</em> every book here.',exPPBG:'Тя е прочела всяка книга тук.'},
+  {base:'ride',ps:'rode',pp:'ridden',ipa:'/raɪd/',bg:'яздя / карам',g:'B',
+   ex:'She <em>rode</em> her bike to school.',exBG:'Тя отиде на училище с колело.',
+   exPP:'He has <em>ridden</em> horses since childhood.',exPPBG:'Той е яздил коне от детството си.'},
+  {base:'run',ps:'ran',pp:'run',ipa:'/rʌn/',bg:'тичам',g:'A',
+   ex:'He <em>ran</em> a marathon.',exBG:'Той тича маратон.',
+   exPP:'She has <em>run</em> three miles today.',exPPBG:'Тя е изтичала три мили днес.'},
+  {base:'say',ps:'said',pp:'said',ipa:'/seɪ/',bg:'казвам',g:'C',
+   ex:'She <em>said</em> goodbye.',exBG:'Тя се сбогува.',
+   exPP:'He has <em>said</em> nothing all day.',exPPBG:'Той не е казал нищо цял ден.'},
+  {base:'see',ps:'saw',pp:'seen',ipa:'/siː/',bg:'виждам',g:'B',
+   ex:'I <em>saw</em> a great film.',exBG:'Гледах страхотен филм.',
+   exPP:'Have you <em>seen</em> my glasses?',exPPBG:'Виждал ли си очилата ми?'},
+  {base:'sell',ps:'sold',pp:'sold',ipa:'/sel/',bg:'продавам',g:'C',
+   ex:'They <em>sold</em> the house.',exBG:'Те продадоха къщата.',
+   exPP:'She has <em>sold</em> all her paintings.',exPPBG:'Тя е продала всичките си картини.'},
+  {base:'send',ps:'sent',pp:'sent',ipa:'/send/',bg:'изпращам',g:'C',
+   ex:'He <em>sent</em> an email.',exBG:'Той изпрати имейл.',
+   exPP:'I have <em>sent</em> the invoice.',exPPBG:'Изпратил съм фактурата.'},
+  {base:'sit',ps:'sat',pp:'sat',ipa:'/sɪt/',bg:'седя / сядам',g:'C',
+   ex:'She <em>sat</em> by the window.',exBG:'Тя седеше до прозореца.',
+   exPP:'He has <em>sat</em> here all morning.',exPPBG:'Той е седял тук цяла сутрин.'},
+  {base:'sleep',ps:'slept',pp:'slept',ipa:'/sliːp/',bg:'спя',g:'C',
+   ex:'The baby <em>slept</em> for ten hours.',exBG:'Бебето спа десет часа.',
+   exPP:'She has <em>slept</em> badly this week.',exPPBG:'Тя е спала зле тази седмица.'},
+  {base:'speak',ps:'spoke',pp:'spoken',ipa:'/spiːk/',bg:'говоря',g:'B',
+   ex:'He <em>spoke</em> to the manager.',exBG:'Той говори с мениджъра.',
+   exPP:'She has <em>spoken</em> three languages.',exPPBG:'Тя е говорила три езика.'},
+  {base:'spend',ps:'spent',pp:'spent',ipa:'/spend/',bg:'харча / прекарвам',g:'C',
+   ex:'They <em>spent</em> a week in Rome.',exBG:'Те прекараха една седмица в Рим.',
+   exPP:'He has <em>spent</em> all his money.',exPPBG:'Той е похарчил всичките си пари.'},
+  {base:'stand',ps:'stood',pp:'stood',ipa:'/stænd/',bg:'стоя / ставам прав',g:'C',
+   ex:'She <em>stood</em> at the door.',exBG:'Тя стоеше на вратата.',
+   exPP:'He has <em>stood</em> by his decision.',exPPBG:'Той е останал при решението си.'},
+  {base:'swim',ps:'swam',pp:'swum',ipa:'/swɪm/',bg:'плувам',g:'B',
+   ex:'She <em>swam</em> across the lake.',exBG:'Тя преплува езерото.',
+   exPP:'He has <em>swum</em> every day this summer.',exPPBG:'Той е плувал всеки ден това лято.'},
+  {base:'take',ps:'took',pp:'taken',ipa:'/teɪk/',bg:'вземам',g:'B',
+   ex:'He <em>took</em> a taxi.',exBG:'Той взе такси.',
+   exPP:'She has <em>taken</em> the wrong turn.',exPPBG:'Тя е завила погрешно.'},
+  {base:'teach',ps:'taught',pp:'taught',ipa:'/tiːtʃ/',bg:'уча / преподавам',g:'C',
+   ex:'She <em>taught</em> English for years.',exBG:'Тя преподаваше английски с години.',
+   exPP:'He has <em>taught</em> hundreds of students.',exPPBG:'Той е преподавал на стотици ученици.'},
+  {base:'tell',ps:'told',pp:'told',ipa:'/tel/',bg:'казвам / разказвам',g:'C',
+   ex:'He <em>told</em> a funny story.',exBG:'Той разказа смешна история.',
+   exPP:'She has <em>told</em> him the truth.',exPPBG:'Тя му е казала истината.'},
+  {base:'think',ps:'thought',pp:'thought',ipa:'/θɪŋk/',bg:'мисля',g:'C',
+   ex:'I <em>thought</em> it was a good idea.',exBG:'Мислех, че е добра идея.',
+   exPP:'Have you <em>thought</em> about it?',exPPBG:'Мислил ли си за това?'},
+  {base:'throw',ps:'threw',pp:'thrown',ipa:'/θrəʊ/',bg:'хвърлям',g:'B',
+   ex:'He <em>threw</em> the ball.',exBG:'Той хвърли топката.',
+   exPP:'She has <em>thrown</em> away the receipt.',exPPBG:'Тя е изхвърлила касовата бележка.'},
+  {base:'understand',ps:'understood',pp:'understood',ipa:'/ˌʌndəˈstænd/',bg:'разбирам',g:'C',
+   ex:'She <em>understood</em> the question.',exBG:'Тя разбра въпроса.',
+   exPP:'I have never <em>understood</em> this rule.',exPPBG:'Никога не съм разбирал това правило.'},
+  {base:'wake',ps:'woke',pp:'woken',ipa:'/weɪk/',bg:'събуждам (се)',g:'B',
+   ex:'He <em>woke</em> up at six.',exBG:'Той се събуди в шест часа.',
+   exPP:'She has <em>woken</em> the baby.',exPPBG:'Тя е събудила бебето.'},
+  {base:'wear',ps:'wore',pp:'worn',ipa:'/weə/',bg:'нося / обличам',g:'B',
+   ex:'She <em>wore</em> a blue dress.',exBG:'Тя носеше синя рокля.',
+   exPP:'He has <em>worn</em> this jacket for years.',exPPBG:'Той е носил това яке с години.'},
+  {base:'win',ps:'won',pp:'won',ipa:'/wɪn/',bg:'печеля',g:'C',
+   ex:'Our team <em>won</em> the cup.',exBG:'Нашият отбор спечели купата.',
+   exPP:'She has <em>won</em> three gold medals.',exPPBG:'Тя е спечелила три златни медала.'},
+  {base:'write',ps:'wrote',pp:'written',ipa:'/raɪt/',bg:'пиша',g:'B',
+   ex:'She <em>wrote</em> a letter.',exBG:'Тя написа писмо.',
+   exPP:'He has <em>written</em> two novels.',exPPBG:'Той е написал два романа.'},
+];
+
+let mode='single', activeG='all', hidePS=false, hidePP=false;
+let sIdx=0, qPage=0, revealedPS={}, revealedPP={};
+
+function speakIcon(){
+  return `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+    <path d="M2 6h2l3-3v10L4 10H2V6z"/>
+    <path d="M11 5.5c1 .8 1.5 1.5 1.5 2.5s-.5 1.7-1.5 2.5"/>
+    <path d="M13.5 3.5c1.5 1.5 2 2.8 2 4.5s-.5 3-2 4.5"/>
+  </svg>`;
+}
+
+function speak(txt){
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='en-GB'; u.rate=0.88;
+  const vv=window.speechSynthesis.getVoices();
+  const v=vv.find(x=>x.lang==='en-GB'&&x.name.toLowerCase().includes('female'))
+         ||vv.find(x=>x.lang==='en-GB')
+         ||vv.find(x=>x.lang.startsWith('en'));
+  if(v) u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+
+function filtered(){
+  const q=(document.getElementById('searchIn')||{value:''}).value.trim().toLowerCase();
+  return VV.filter(v=>{
+    if(activeG!=='all'&&v.g!==activeG) return false;
+    if(!q) return true;
+    return v.base.includes(q)||v.ps.includes(q)||v.pp.includes(q)||v.bg.toLowerCase().includes(q);
+  });
+}
+
+function toggleHide(f){
+  if(f==='ps'){hidePS=!hidePS; document.getElementById('hPS').classList.toggle('on',hidePS);}
+  else{hidePP=!hidePP; document.getElementById('hPP').classList.toggle('on',hidePP);}
+  revealedPS={}; revealedPP={};
+  render();
+}
+
+function setMode(m){
+  mode=m;
+  ['grid','single','quad'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('active',x===m));
+  document.getElementById('searchWrap').style.display=m==='grid'?'':'none';
+  sIdx=0; qPage=0; revealedPS={}; revealedPP={};
+  render();
+}
+
+function buildBadges(){
+  const wrap=document.getElementById('gbadges');
+  const labels={all:'Всички',A:'Непроменени',B:'Три форми',C:'Две форми'};
+  wrap.innerHTML=['all','A','B','C'].map(g=>
+    `<button class="gbadge${activeG===g?' on':''}" onclick="setG('${g}')">${labels[g]}</button>`
+  ).join('');
+}
+
+function setG(g){activeG=g;sIdx=0;qPage=0;revealedPS={};revealedPP={};buildBadges();render();}
+
+function reveal(field,base){
+  if(field==='ps') revealedPS[base]=true;
+  else revealedPP[base]=true;
+  render();
+}
+
+function formHTML(v,field,revMap,isCard){
+  const val=field==='ps'?v.ps:v.pp;
+  const hide=field==='ps'?hidePS:hidePP;
+  const rev=revMap[v.base];
+  const blurred=hide&&!rev;
+  const lbl=field==='ps'?'Past simple':'Past participle';
+  const safeVal=val.replace(/'/g,"\\'");
+  const hint=hide&&!rev?`<div class="rhint${isCard?'':' rhint2'}">Кликни за показване</div>`:'';
+  const onclick=blurred?`onclick="reveal('${field}','${v.base}')" `:'';
+  if(isCard){
+    return `<div class="fbox">
+      <div class="flbl">${lbl}</div>
+      <div class="fval ${blurred?'blurred':'clear'}" ${onclick}>
+        <span>${val}</span>
+        <button class="abtn" onclick="event.stopPropagation();speak('${safeVal}')">${speakIcon()}</button>
+      </div>${hint}
+    </div>`;
+  }
+  return `<div class="sc-frow">
+    <div>
+      <div class="sc-flbl">${lbl}</div>
+      <div class="sc-fval ${blurred?'blurred':'clear'}" ${onclick}>${val}</div>
+      ${hint}
+    </div>
+    <button class="abtn" onclick="speak('${safeVal}')">${speakIcon()}</button>
+  </div>`;
+}
+
+/* ---- GRID ---- */
+function renderGrid(){
+  const list=filtered();
+  document.getElementById('statsBar').textContent=list.length+' глагол'+(list.length!==1?'а':'');
+  if(!list.length) return `<div class="no-res">Няма намерени глаголи.</div>`;
+  return `<div class="grid">${list.map(v=>{
+    const exEN=v.ex, exBG=v.exBG;
+    const safeAll=`${v.base}, ${v.ps}, ${v.pp}`.replace(/'/g,"\\'");
+    return `<div class="card">
+      <div class="card-head">
+        <div>
+          <div class="vbase">${v.base}</div>
+          <div class="vipa">${v.ipa}</div>
+          <div class="vtrans">${v.bg}</div>
+        </div>
+        <button class="abtn" onclick="speak('${safeAll}')" title="Чуй всички форми">${speakIcon()}</button>
+      </div>
+      <div class="forms">
+        ${formHTML(v,'ps',revealedPS,true)}
+        ${formHTML(v,'pp',revealedPP,true)}
+      </div>
+      <div class="ex-block">
+        <div class="ex-en">${exEN}</div>
+        <div class="ex-bg">${exBG}</div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+/* ---- SINGLE ---- */
+function renderSingle(){
+  const list=filtered();
+  if(!list.length) return `<div class="no-res">Няма глаголи в тази група.</div>`;
+  if(sIdx>=list.length) sIdx=0;
+  const v=list[sIdx];
+  const pct=Math.round(((sIdx+1)/list.length)*100);
+  document.getElementById('statsBar').textContent='';
+  const exEN=hidePS?v.exPP:v.ex;
+  const exBG=hidePS?v.exPPBG:v.exBG;
+  const safeAll=`${v.base}, ${v.ps}, ${v.pp}`.replace(/'/g,"\\'");
+  return `<div class="single-wrap">
+    <div class="prog-row">
+      <div class="prog-bg"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-txt">${sIdx+1} / ${list.length}</div>
+    </div>
+    <div class="scard">
+      <div class="sc-center">
+        <div class="sc-vbase">${v.base}</div>
+        <div class="sc-ipa">${v.ipa}</div>
+        <div class="sc-trans">${v.bg}</div>
+      </div>
+      <div class="sc-audio">
+        <button class="sc-abtn" onclick="speak('${safeAll}')">${speakIcon()} Чуй всички форми</button>
+      </div>
+      <div class="sc-forms">
+        ${formHTML(v,'ps',revealedPS,false)}
+        ${formHTML(v,'pp',revealedPP,false)}
+      </div>
+      <div class="sc-ex-block">
+        <div class="sc-ex-en">${exEN}</div>
+        <div class="sc-ex-bg">${exBG}</div>
+      </div>
+    </div>
+    <div class="sc-nav">
+      <button class="nbtn" onclick="moveS(-1)" ${sIdx===0?'disabled':''}>← Назад</button>
+      <button class="reveal-btn" onclick="revealAll()">Покажи всичко</button>
+      <button class="nbtn primary" onclick="moveS(1)" ${sIdx===list.length-1?'disabled':''}>Напред →</button>
+    </div>
+  </div>`;
+}
+
+function moveS(d){
+  const list=filtered();
+  sIdx=Math.max(0,Math.min(list.length-1,sIdx+d));
+  revealedPS={}; revealedPP={};
+  render();
+}
+function revealAll(){
+  const list=filtered();
+  const v=list[sIdx];
+  if(v){revealedPS[v.base]=true; revealedPP[v.base]=true;}
+  render();
+}
+
+/* ---- QUAD ---- */
+function renderQuad(){
+  const list=filtered();
+  if(!list.length) return `<div class="no-res">Няма глаголи в тази група.</div>`;
+  const total=Math.ceil(list.length/4);
+  if(qPage>=total) qPage=0;
+  const slice=list.slice(qPage*4,(qPage+1)*4);
+  const pct=Math.round(((qPage+1)/total)*100);
+  document.getElementById('statsBar').textContent='';
+  const cards=slice.map(v=>{
+    const exEN=hidePS?v.exPP:v.ex;
+    const exBG=hidePS?v.exPPBG:v.exBG;
+    const safeAll=`${v.base}, ${v.ps}, ${v.pp}`.replace(/'/g,"\\'");
+    return `<div class="card qcard">
+      <div class="card-head">
+        <div>
+          <div class="vbase">${v.base}</div>
+          <div class="vipa">${v.ipa}</div>
+          <div class="vtrans">${v.bg}</div>
+        </div>
+        <button class="abtn" onclick="speak('${safeAll}')">${speakIcon()}</button>
+      </div>
+      <div class="forms">
+        ${formHTML(v,'ps',revealedPS,true)}
+        ${formHTML(v,'pp',revealedPP,true)}
+      </div>
+      <div class="ex-block">
+        <div class="ex-en">${exEN}</div>
+        <div class="ex-bg">${exBG}</div>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="quad-wrap">
+    <div class="prog-row">
+      <div class="prog-bg"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-txt">Група ${qPage+1} / ${total}</div>
+    </div>
+    <div class="qgrid">${cards}</div>
+    <div class="qnav">
+      <button class="nbtn" onclick="moveQ(-1)" ${qPage===0?'disabled':''}>← Назад</button>
+      <button class="reveal-btn" onclick="revealQuadAll()">Покажи всичко</button>
+      <button class="nbtn primary" onclick="moveQ(1)" ${qPage===total-1?'disabled':''}>Напред →</button>
+    </div>
+  </div>`;
+}
+
+function moveQ(d){
+  const list=filtered();
+  const total=Math.ceil(list.length/4);
+  qPage=Math.max(0,Math.min(total-1,qPage+d));
+  revealedPS={}; revealedPP={};
+  render();
+}
+function revealQuadAll(){
+  const list=filtered();
+  const slice=list.slice(qPage*4,(qPage+1)*4);
+  slice.forEach(v=>{revealedPS[v.base]=true; revealedPP[v.base]=true;});
+  render();
+}
+
+function render(){
+  let html='';
+  if(mode==='grid') html=renderGrid();
+  else if(mode==='single') html=renderSingle();
+  else html=renderQuad();
+  document.getElementById('mainArea').innerHTML=html;
+}
+
+if(window.speechSynthesis) window.speechSynthesis.getVoices();
+buildBadges();
+render();
+</script>
+</body>
+</html>
